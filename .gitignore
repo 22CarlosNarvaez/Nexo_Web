@@ -1,6 +1,37 @@
+# Sistema y editores
 .DS_Store
 Thumbs.db
 *.log
-node_modules/
 .vscode/
 .idea/
+
+# Dependencias y cachés
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Bootstrap Icons ya no se usa: los iconos van en línea con Lucide.
+assets/css/icons.min.css
+assets/fonts/bootstrap-icons.woff2
+
+# El sitio sirve las versiones WebP, no los originales JPG.
+assets/imagenes/*.jpg
+assets/imagenes/evidencias/*.jpg
+
+# Variantes WebP que no aparecen en ningún srcset; se conserva la versión de 960 px.
+assets/imagenes/aprendices-*.webp
+!assets/imagenes/aprendices-960.webp
+assets/imagenes/datos-codigo-*.webp
+!assets/imagenes/datos-codigo-960.webp
+assets/imagenes/espacio-trabajo-*.webp
+!assets/imagenes/espacio-trabajo-960.webp
+assets/imagenes/taller-comunicacion-*.webp
+!assets/imagenes/taller-comunicacion-960.webp
+assets/imagenes/evidencias/comunicacion-no-verbal-*.webp
+!assets/imagenes/evidencias/comunicacion-no-verbal-960.webp
+assets/imagenes/evidencias/cuento-carpeta-*.webp
+!assets/imagenes/evidencias/cuento-carpeta-960.webp
+assets/imagenes/evidencias/presentacion-funciones-lenguaje-*.webp
+!assets/imagenes/evidencias/presentacion-funciones-lenguaje-960.webp
+assets/imagenes/evidencias/taller-tipos-comunicacion-*.webp
+!assets/imagenes/evidencias/taller-tipos-comunicacion-960.webp

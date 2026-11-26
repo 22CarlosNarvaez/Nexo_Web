@@ -4,7 +4,7 @@ Sitio web multipágina del equipo de **Análisis y Desarrollo de Software** (fic
 
 ## Cómo abrirlo
 
-Haz doble clic en `index.html` (funciona incluso con `file://` porque las fuentes y los iconos van incrustados), abre la carpeta en VS Code con _Live Server_ o sírvelo con Python:
+Haz doble clic en `index.html` (funciona incluso con `file://`: las fuentes van incrustadas en CSS y los iconos se inyectan desde el propio HTML), abre la carpeta en VS Code con _Live Server_ o sírvelo con Python:
 
 ```bash
 cd Comunicacion-Asertiva-ADSO
@@ -28,10 +28,10 @@ La portada es intencionalmente ligera: solo contiene **inicio**, **introducción
 
 ## Qué incluye
 
-- Diseño responsive con **Bootstrap 5.3.3** y **Bootstrap Icons**.
-- Modo claro y oscuro con preferencia guardada y sin parpadeo al cargar.
+- Diseño responsive con **Bootstrap 5.3.3** (CSS local y JS propio ligero) e **iconos Lucide** en SVG en línea.
+- Modo claro y oscuro con preferencia guardada y sin parpadeo al cargar. La luna indica el cambio a modo noche y el sol el cambio a modo día.
 - Buscador global con `⌘K` / `Ctrl+K`: encuentra contenido en **todas las páginas** y navega hasta la sección correcta.
-- Icono propio del equipo (`assets/iconos/icono-nexo.svg`): burbuja de diálogo, `</>` y nodos conectados, dibujado a mano en SVG (no generado con IA).
+- Marca propia de Nexo: símbolo de enlace en degradado, wordmark y variante oscura (`assets/iconos/marca-nexo.svg`, `marca-nexo-dark.svg`, `icono-nexo.svg` y `favicon.svg`).
 - Fotografías reales de Unsplash guardadas en `assets/imagenes/` y en `assets/imagenes/evidencias/`, usadas como apoyo visual.
 - Espacios para fotos personales y documentos de clase; los archivos se guardan en el navegador mediante IndexedDB.
 - En evidencias solo aparecen los trabajos (sin nombres de integrantes): taller, cuento, presentación e investigación.
@@ -79,21 +79,26 @@ Comunicacion-Asertiva-ADSO/
 │   └── reflexiones.html
 └── assets/
     ├── css/
-    │   └── styles.css
+    │   ├── styles.css      # fuente; se inyecta minificado en cada HTML
+    │   └── fonts.css       # Inter y Plus Jakarta Sans en base64 (sin CORS en file://)
     ├── js/
-    │   └── app.js
+    │   ├── app.js
+    │   ├── bootstrap-lite.js
+    │   └── app.min.js      # bundle generado que carga el sitio
     ├── iconos/
+    │   ├── lucide-sprite.svg
     │   ├── icono-nexo.svg
     │   ├── marca-nexo.svg
     │   ├── marca-nexo-dark.svg
     │   └── favicon.svg
     ├── imagenes/
     │   ├── evidencias/
-    │   │   ├── taller-tipos-comunicacion.jpg
-    │   │   ├── cuento-carpeta.jpg
-    │   │   ├── presentacion-funciones-lenguaje.jpg
-    │   │   └── comunicacion-no-verbal.jpg
-    │   └── ... (fotografías de apoyo)
+    │   │   └── ...-960.webp
+    │   ├── equipo/
+    │   │   ├── carlos.webp
+    │   │   ├── alejandro.webp
+    │   │   └── farid.webp
+    │   └── ... (fotografías de apoyo en WebP)
     └── documentos/
         ├── README.md
         └── ... (documentos de clase)
@@ -104,11 +109,17 @@ Comunicacion-Asertiva-ADSO/
 El proyecto usa `.editorconfig` y `.prettierrc.json` para mantener UTF-8, finales de línea LF, indentación de 2 espacios y formato consistente en HTML, CSS, JavaScript, Markdown y SVG. Para aplicarlo:
 
 ```bash
-npx prettier@3.3.3 --write "index.html" "pages/**/*.html" "assets/**/*.{css,js,md,svg}" "*.md"
+npx prettier@3.6.2 --write "index.html" "pages/**/*.html" "assets/**/*.{css,js,md,svg}" "*.md"
 ```
+
+Tras editar `assets/css/styles.css` o `assets/js/app.js`, regenera los artefactos que carga el sitio: el CSS minificado incrustado en cada HTML y `assets/js/app.min.js` (concatenando `bootstrap-lite.js` + `app.js` con esbuild). Las páginas referencian el bundle con `?v=`; aumenta esa versión al actualizarlo.
+
+## Archivos ignorados
+
+`.gitignore` excluye los originales JPG (el sitio usa WebP), las variantes WebP que no aparecen en ningún `srcset`, los restos de Bootstrap Icons, `node_modules/`, cachés de Python y archivos de sistema/editor. No afecta a las fotos del equipo, a los documentos enlazados ni al código fuente.
 
 ## Créditos
 
 - Fotografías: [Unsplash](https://unsplash.com).
-- Iconografía: [Bootstrap Icons](https://icons.getbootstrap.com) + marcas SVG propias del equipo.
-- Tipografías: Inter (cuerpo) y Plus Jakarta Sans (titulares y etiquetas), desde Google Fonts.
+- Iconografía: [Lucide](https://lucide.dev) en línea + marca SVG propia del equipo.
+- Tipografías: Inter (cuerpo) y Plus Jakarta Sans (titulares y etiquetas), incrustadas en `assets/css/fonts.css`.
