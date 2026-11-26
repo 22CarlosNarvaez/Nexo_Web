@@ -1809,6 +1809,10 @@ code {
   font-size: var(--fs-sm);
   line-height: 1.65;
 }
+.site-footer p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .site-footer h3 {
   color: var(--ink);
   font-size: var(--fs-xs);
@@ -2648,4 +2652,10 @@ code {
   pointer-events: none;
   transform: translate(-50%, -100%);
   box-shadow: var(--shadow-sm);
+}
+
+/* Las secciones fuera de pantalla no se maquetan hasta acercarse: reduce TBT. */
+section.section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
