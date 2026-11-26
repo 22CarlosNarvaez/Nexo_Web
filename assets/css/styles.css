@@ -2000,6 +2000,10 @@ code {
   .brand-logo-compact {
     display: block;
   }
+  /* Evita el logotipo duplicado en móvil con tema oscuro. */
+  [data-theme='dark'] .brand-logo-compact {
+    display: none;
+  }
   .search-trigger {
     min-width: 40px;
     width: 40px;
