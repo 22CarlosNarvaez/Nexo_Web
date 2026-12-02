@@ -41,6 +41,583 @@
 
     </style>
 
+    <style>
+      /* Temática · temario, bloques de contenido y comparativa de modelos */
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 18px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .topic-link {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        color: inherit;
+        text-decoration: none;
+        transition:
+          transform 0.28s,
+          box-shadow 0.28s,
+          border-color 0.28s;
+      }
+      .topic-link:before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        border-radius: var(--radius) var(--radius) 0 0;
+        background: var(--gradient-brand);
+      }
+      .topic-link:hover {
+        transform: translateY(-5px);
+        border-color: color-mix(in srgb, var(--brand-2) 38%, var(--line));
+        box-shadow: var(--shadow);
+      }
+      .topic-link-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .topic-num {
+        color: var(--brand-2);
+        font-family: var(--font-display);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+        letter-spacing: var(--tracking-label);
+      }
+      .topic-link-head .ico {
+        color: var(--brand-2);
+        font-size: 1.2rem;
+      }
+      .topic-link h3 {
+        margin: 2px 0 0;
+        font-size: var(--fs-md);
+      }
+      .topic-link p {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+      }
+      .topic-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 8px;
+        color: var(--brand-2);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+      }
+      .topic-arrow .ico {
+        font-size: 0.9rem;
+        transition: transform 0.2s;
+      }
+      .topic-link:hover .topic-arrow .ico {
+        transform: translateY(2px);
+      }
+
+      .topic-block {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+        gap: clamp(26px, 4vw, 52px);
+        align-items: center;
+        margin-top: 34px;
+      }
+      .topic-block--reverse .topic-media {
+        order: -1;
+      }
+      .topic-copy h3 {
+        margin-bottom: 12px;
+        font-size: var(--fs-h3);
+      }
+      .topic-copy p {
+        color: var(--ink-soft);
+        font-size: var(--fs-md);
+        line-height: var(--leading-body);
+      }
+      .topic-copy p:last-of-type {
+        margin-bottom: 0;
+      }
+      .topic-media {
+        margin: 0;
+      }
+      .topic-media img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .topic-media--wide img {
+        aspect-ratio: 16 / 9;
+      }
+      .topic-media figcaption {
+        margin-top: 10px;
+        padding-left: 12px;
+        border-left: 3px solid var(--brand-3);
+        color: var(--muted);
+        font-size: var(--fs-xs);
+        line-height: 1.55;
+      }
+      .topic-list {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .topic-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--ink-soft);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .topic-list .ico {
+        margin-top: 2px;
+        color: var(--brand-3);
+        font-size: 1rem;
+      }
+
+      .pillar-card {
+        position: relative;
+        padding-top: 30px;
+      }
+      .pillar-num {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        color: var(--brand-2);
+        font-family: var(--font-display);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+        letter-spacing: var(--tracking-wide);
+      }
+
+      .dual-grid {
+        margin-top: 26px;
+      }
+      .dual-card {
+        padding: clamp(22px, 3vw, 30px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+      .dual-card--subjective {
+        border-top: 4px solid var(--amber);
+      }
+      .dual-card--objective {
+        border-top: 4px solid var(--brand-3);
+      }
+      .dual-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 10px;
+        color: var(--brand-2);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+      .dual-card--subjective .dual-label {
+        color: var(--amber);
+      }
+      .dual-card--objective .dual-label {
+        color: var(--brand-3);
+      }
+      .dual-card h4 {
+        margin-bottom: 10px;
+        font-size: var(--fs-lg);
+      }
+      .dual-card p {
+        color: var(--muted);
+        font-size: var(--fs-sm);
+        line-height: 1.65;
+      }
+      .dual-card .topic-list {
+        margin-top: 14px;
+      }
+      .dual-bridge {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 18px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--gradient-soft);
+        color: var(--ink-soft);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .dual-bridge .ico {
+        margin-top: 2px;
+        color: var(--brand-2);
+        font-size: 1.15rem;
+      }
+      .dual-bridge p {
+        margin: 0;
+      }
+
+      .meaning-flow {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 30px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .meaning-flow li {
+        padding: 20px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+      .flow-num {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 12px;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--brand-soft);
+        color: var(--brand-2);
+        font-family: var(--font-display);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+      }
+      .meaning-flow h4 {
+        margin-bottom: 6px;
+        font-size: var(--fs-md);
+      }
+      .meaning-flow p {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+      }
+      .meaning-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .meaning-chips span {
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--ink-soft);
+        font-size: var(--fs-xs);
+        font-weight: 700;
+      }
+      .meaning-chips .ico {
+        margin-right: 5px;
+        color: var(--brand-2);
+      }
+
+      .dimension-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 22px;
+      }
+      .dimension {
+        padding-left: 16px;
+        border-left: 3px solid var(--line-strong);
+      }
+      .dimension h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 4px;
+        font-size: var(--fs-md);
+      }
+      .dimension h4 .ico {
+        color: var(--brand-2);
+        font-size: 1.05rem;
+      }
+      .dimension p {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .topic-example {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--gradient-soft);
+        color: var(--ink-soft);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .topic-example .ico {
+        margin-top: 2px;
+        color: var(--brand-2);
+        font-size: 1.1rem;
+      }
+
+      .function-card {
+        height: 100%;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.28s,
+          box-shadow 0.28s,
+          border-color 0.28s;
+      }
+      .function-card:hover {
+        transform: translateY(-5px);
+        border-color: color-mix(in srgb, var(--brand-2) 38%, var(--line));
+        box-shadow: var(--shadow);
+      }
+      .function-card .benefit-icon {
+        margin-bottom: 14px;
+      }
+      .function-card h3 {
+        margin-bottom: 8px;
+        font-size: var(--fs-md);
+      }
+      .function-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .function-example {
+        display: block;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        color: var(--ink-soft);
+        font-size: var(--fs-xs);
+        line-height: 1.55;
+      }
+      .function-example strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--brand-2);
+        font-weight: 800;
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+      }
+
+      .topic-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-top: 26px;
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--brand-3);
+        border-radius: var(--radius-sm);
+        background: var(--surface-2);
+      }
+      .topic-callout .ico {
+        margin-top: 2px;
+        color: var(--brand-3);
+        font-size: 1.35rem;
+      }
+      .topic-callout h4 {
+        margin-bottom: 4px;
+        font-size: var(--fs-md);
+      }
+      .topic-callout p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+
+      .compare-wrap {
+        margin-top: 28px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+      .compare-table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+        font-size: var(--fs-sm);
+      }
+      .compare-table caption {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: var(--fs-md);
+        font-weight: 800;
+        text-align: left;
+      }
+      .compare-table th,
+      .compare-table td {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .compare-table thead th {
+        background: var(--surface-2);
+        color: var(--ink);
+        font-size: var(--fs-xs);
+        font-weight: 800;
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+      }
+      .compare-table thead th:last-child {
+        color: var(--brand-2);
+      }
+      .compare-table tbody th {
+        width: 22%;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .compare-table td {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .compare-table td:last-child {
+        color: var(--ink-soft);
+      }
+      .compare-table tbody tr:last-child th,
+      .compare-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .compare-table tbody tr:hover th,
+      .compare-table tbody tr:hover td {
+        background: color-mix(in srgb, var(--brand-soft) 55%, transparent);
+      }
+
+      @media (max-width: 1199.98px) {
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 991.98px) {
+        .topic-block {
+          grid-template-columns: 1fr;
+        }
+        .topic-block--reverse .topic-media {
+          order: 0;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .meaning-flow {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 767.98px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .meaning-flow {
+          grid-template-columns: 1fr;
+        }
+        .topic-block {
+          margin-top: 26px;
+        }
+        .topic-copy p {
+          font-size: var(--fs-base);
+        }
+        .compare-wrap {
+          overflow: visible;
+          border: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+        .compare-table {
+          display: block;
+          min-width: 0;
+        }
+        .compare-table caption {
+          display: block;
+          padding: 0 0 12px;
+          border: 0;
+        }
+        .compare-table thead {
+          display: none;
+        }
+        .compare-table tbody,
+        .compare-table tr,
+        .compare-table th,
+        .compare-table td {
+          display: block;
+          width: 100%;
+        }
+        .compare-table tr {
+          margin-bottom: 12px;
+          padding: 16px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius-sm);
+          background: var(--surface);
+          box-shadow: var(--shadow-sm);
+        }
+        .compare-table tbody th {
+          width: auto;
+          padding: 0 0 8px;
+          border: 0;
+          font-size: var(--fs-sm);
+        }
+        .compare-table tbody td {
+          padding: 8px 0 0;
+          border: 0;
+        }
+        .compare-table td:before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 2px;
+          color: var(--brand-2);
+          font-size: var(--fs-xs);
+          font-weight: 800;
+          letter-spacing: var(--tracking-wide);
+          text-transform: uppercase;
+        }
+        .compare-table tbody tr:hover th,
+        .compare-table tbody tr:hover td {
+          background: transparent;
+        }
+      }
+    </style>
+
     <script>
       (function () {
         document.documentElement.classList.add('js');
@@ -446,6 +1023,838 @@
               alt="Espacio de trabajo donde el equipo planifica su proyecto"
               class="page-hero-image"
             />
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="temario">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">Temario de la unidad</span>
+            <h2 class="section-title">Ocho temas para entender la comunicación</h2>
+            <p class="section-lead">
+              Un recorrido por los fundamentos de la comunicación humana y su aplicación en el
+              desarrollo de software. Cada tema combina conceptos, ejemplos y una mirada práctica.
+            </p>
+          </div>
+          <div class="grid-4">
+            <a class="topic-link" href="#pilares" data-reveal>
+              <span class="topic-link-head"
+                ><span class="topic-num">01</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-layers-2"></use></svg
+              ></span>
+              <h3>4 pilares de la comunicación</h3>
+              <p>Claridad, escucha, empatía y retroalimentación.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#subjetivo-objetivo" data-reveal data-reveal-delay="60">
+              <span class="topic-link-head"
+                ><span class="topic-num">02</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg
+              ></span>
+              <h3>Subjetivo / objetivo</h3>
+              <p>Qué observamos y qué interpretamos.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#significado" data-reveal data-reveal-delay="120">
+              <span class="topic-link-head"
+                ><span class="topic-num">03</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-square-quote"></use></svg
+              ></span>
+              <h3>Significado de la comunicación</h3>
+              <p>Cómo se construye el sentido compartido.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#forma-tipo-estilo" data-reveal data-reveal-delay="180">
+              <span class="topic-link-head"
+                ><span class="topic-num">04</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-top"></use></svg
+              ></span>
+              <h3>Forma, tipo y estilo</h3>
+              <p>Tres decisiones antes de enviar un mensaje.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#tipos-comunicacion" data-reveal>
+              <span class="topic-link-head"
+                ><span class="topic-num">05</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-network"></use></svg
+              ></span>
+              <h3>Tipos de comunicación</h3>
+              <p>Verbal, no verbal, paraverbal y digital.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#funciones-lenguaje" data-reveal data-reveal-delay="60">
+              <span class="topic-link-head"
+                ><span class="topic-num">06</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg
+              ></span>
+              <h3>Funciones del lenguaje</h3>
+              <p>Seis intenciones detrás de cada mensaje.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#no-verbal" data-reveal data-reveal-delay="120">
+              <span class="topic-link-head"
+                ><span class="topic-num">07</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-smile"></use></svg
+              ></span>
+              <h3>Acción no verbal</h3>
+              <p>Cuerpo, espacio, tono y presencia.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+            <a class="topic-link" href="#modelos" data-reveal data-reveal-delay="180">
+              <span class="topic-link-head"
+                ><span class="topic-num">08</span
+                ><svg class="ico" aria-hidden="true"><use href="#i-arrow-left-right"></use></svg
+              ></span>
+              <h3>Modelo tradicional y Jakobson</h3>
+              <p>Del esquema lineal al modelo de Jakobson.</p>
+              <span class="topic-arrow"
+                >Ver tema
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pilares">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">01 · Fundamentos</span>
+            <h2 class="section-title">Los cuatro pilares de la comunicación</h2>
+            <p class="section-lead">
+              Comunicar bien no depende solo de hablar con claridad: exige escuchar, comprender y
+              confirmar que el mensaje llegó como se esperaba.
+            </p>
+          </div>
+          <div class="grid-4">
+            <article class="benefit-card pillar-card h-100" data-reveal>
+              <span class="pillar-num">01</span>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-list-check"></use></svg
+              ></span>
+              <h3>Claridad</h3>
+              <p>Un mensaje concreto, ordenado y sin ambigüedades reduce interpretaciones.</p>
+            </article>
+            <article class="benefit-card pillar-card h-100" data-reveal data-reveal-delay="60">
+              <span class="pillar-num">02</span>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+              ></span>
+              <h3>Escucha activa</h3>
+              <p>Atender, preguntar y parafrasear para confirmar lo que la otra persona quiso decir.</p>
+            </article>
+            <article class="benefit-card pillar-card h-100" data-reveal data-reveal-delay="120">
+              <span class="pillar-num">03</span>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-heart"></use></svg
+              ></span>
+              <h3>Empatía</h3>
+              <p>Reconocer el contexto y las emociones del otro antes de responder.</p>
+            </article>
+            <article class="benefit-card pillar-card h-100" data-reveal data-reveal-delay="180">
+              <span class="pillar-num">04</span>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-circle-check"></use></svg
+              ></span>
+              <h3>Retroalimentación</h3>
+              <p>Cerrar el ciclo con una respuesta que confirme, ajuste o corrija el mensaje.</p>
+            </article>
+          </div>
+
+          <div class="feature-band" data-reveal>
+            <div class="feature-band-image">
+              <img
+                src="../assets/imagenes/equipo-colaborando-960.webp"
+                srcset="
+                  ../assets/imagenes/equipo-colaborando-480.webp 480w,
+                  ../assets/imagenes/equipo-colaborando-720.webp 720w,
+                  ../assets/imagenes/equipo-colaborando-960.webp 960w
+                "
+                sizes="(max-width: 767px) 92vw, 45vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Equipo de trabajo conversando alrededor de una mesa"
+                class="img-fluid"
+              />
+            </div>
+            <div class="feature-band-body">
+              <span class="section-kicker">En equipo</span>
+              <h3>Cuatro pilares, una misma conversación</h3>
+              <p>
+                En una reunión de sprint la claridad define el objetivo, la escucha descubre
+                bloqueos, la empatía cuida el tono y la retroalimentación convierte el acuerdo en
+                una tarea concreta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="subjetivo-objetivo">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">02 · Percepción y realidad</span>
+            <h2 class="section-title">Subjetivo y objetivo: qué decimos y qué interpretamos</h2>
+            <p class="section-lead">
+              Toda comunicación mezcla datos y lecturas personales. Distinguirlos evita conflictos
+              y hace que los acuerdos sean verificables.
+            </p>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-copy" data-reveal>
+              <p>
+                Lo objetivo se puede observar, medir o comprobar: una fecha, un commit, una frase
+                textual. Lo subjetivo nace de la experiencia: la intención que atribuimos, el tono
+                que percibimos o la emoción que sentimos. En el trabajo en equipo, confundir ambos
+                planos convierte una conversación técnica en una discusión personal.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span><strong>Hecho:</strong> «La entrega se movió del martes al jueves».</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span><strong>Interpretación:</strong> «No les importó el compromiso».</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span><strong>Hecho:</strong> «El comentario del PR señaló dos errores».</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span><strong>Interpretación:</strong> «Me están atacando».</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="topic-media" data-reveal data-reveal-delay="80">
+              <img
+                src="../assets/imagenes/feedback-960.webp"
+                srcset="
+                  ../assets/imagenes/feedback-480.webp 480w,
+                  ../assets/imagenes/feedback-720.webp 720w,
+                  ../assets/imagenes/feedback-960.webp 960w
+                "
+                sizes="(max-width: 991px) 92vw, 44vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Dos personas revisando código y conversando frente a una pantalla"
+              />
+              <figcaption>El feedback separa el hecho observable del juicio sobre la persona.</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-2 dual-grid">
+            <article class="dual-card dual-card--subjective" data-reveal>
+              <span class="dual-label"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-heart"></use></svg>
+                Subjetivo</span
+              >
+              <h4>La lectura personal</h4>
+              <p>
+                Interpretaciones, emociones, creencias y contexto. No desaparece: se reconoce y se
+                contrasta con datos.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-quote"></use></svg
+                  ><span>«Siento que no me tienen en cuenta».</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-quote"></use></svg
+                  ><span>«Ese comentario sonó agresivo».</span>
+                </li>
+              </ul>
+            </article>
+            <article class="dual-card dual-card--objective" data-reveal data-reveal-delay="80">
+              <span class="dual-label"
+                ><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg>
+                Objetivo</span
+              >
+              <h4>El dato verificable</h4>
+              <p>
+                Acciones observables, fechas, acuerdos y resultados. Es la base para decidir y
+                evaluar sin suposiciones.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span>«La tarea no se actualizó en el tablero».</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg
+                  ><span>«La reunión terminó 15 minutos tarde».</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div class="dual-bridge" data-reveal>
+            <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg>
+            <p>
+              <strong>Puente asertivo:</strong> describe el hecho, expresa el impacto y propone una
+              acción concreta. Esa secuencia evita que la interpretación se presente como verdad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="significado">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">03 · Sentido compartido</span>
+            <h2 class="section-title">El significado no viaja solo: se construye</h2>
+            <p class="section-lead">
+              El significado de la comunicación es el sentido que emisor y receptor construyen
+              juntos. No basta con enviar un mensaje: hay que confirmar que se comprendió.
+            </p>
+          </div>
+
+          <div class="topic-block topic-block--reverse">
+            <figure class="topic-media" data-reveal>
+              <img
+                src="../assets/imagenes/reunion-equipo-960.webp"
+                srcset="
+                  ../assets/imagenes/reunion-equipo-480.webp 480w,
+                  ../assets/imagenes/reunion-equipo-720.webp 720w,
+                  ../assets/imagenes/reunion-equipo-960.webp 960w
+                "
+                sizes="(max-width: 991px) 92vw, 44vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Equipo reunido conversando y tomando notas en una mesa"
+              />
+              <figcaption>El significado se negocia con preguntas, gestos y respuestas.</figcaption>
+            </figure>
+            <div class="topic-copy" data-reveal data-reveal-delay="80">
+              <p>
+                La comunicación es un proceso circular. El emisor codifica una idea, elige un canal
+                y la transmite; el receptor la decodifica desde su propio contexto y responde. El
+                significado final no está solo en las palabras, sino en la relación entre el
+                mensaje, el código, el contexto y la experiencia de quienes participan.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg
+                  ><span><strong>Código compartido:</strong> mismo idioma, mismos términos técnicos.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg
+                  ><span><strong>Contexto:</strong> momento, lugar, rol y cultura del equipo.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"></use></svg
+                  ><span><strong>Ruido:</strong> interrupciones, ambigüedad, prejuicios o fallas del canal.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+                  ><span><strong>Retroalimentación:</strong> preguntas, gestos y respuestas que confirman la comprensión.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <ol class="meaning-flow" data-reveal>
+            <li>
+              <span class="flow-num">01</span>
+              <h4>Emisor</h4>
+              <p>Convierte una idea en un mensaje y elige cómo transmitirlo.</p>
+            </li>
+            <li>
+              <span class="flow-num">02</span>
+              <h4>Mensaje y canal</h4>
+              <p>El contenido viaja por un medio que también condiciona el sentido.</p>
+            </li>
+            <li>
+              <span class="flow-num">03</span>
+              <h4>Receptor</h4>
+              <p>Decodifica desde su contexto, sus conocimientos y sus expectativas.</p>
+            </li>
+            <li>
+              <span class="flow-num">04</span>
+              <h4>Retroalimentación</h4>
+              <p>La respuesta confirma, corrige o amplía el significado construido.</p>
+            </li>
+          </ol>
+          <div class="meaning-chips" data-reveal>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg>Código</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>Contexto</span>
+            <span
+              ><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"></use></svg>Ruido</span
+            >
+            <span
+              ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+              >Retroalimentación</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="forma-tipo-estilo">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">04 · Cómo se configura el mensaje</span>
+            <h2 class="section-title">Forma, tipo y estilo: tres decisiones antes de hablar</h2>
+            <p class="section-lead">
+              No existe una única manera correcta de comunicar. La forma, el tipo y el estilo se
+              eligen según el objetivo, el público y el contexto.
+            </p>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-copy" data-reveal>
+              <div class="dimension-list">
+                <div class="dimension">
+                  <h4>
+                    <svg class="ico" aria-hidden="true"><use href="#i-layout-panel-top"></use></svg>
+                    Forma
+                  </h4>
+                  <p>
+                    Cómo se presenta el mensaje: conversación, correo, documentación, tablero o
+                    videollamada. La forma condiciona la longitud, el tono y la trazabilidad.
+                  </p>
+                </div>
+                <div class="dimension">
+                  <h4>
+                    <svg class="ico" aria-hidden="true"><use href="#i-layers-2"></use></svg>
+                    Tipo
+                  </h4>
+                  <p>
+                    Qué relación y dirección tiene: interpersonal, grupal o masiva; ascendente,
+                    descendente u horizontal. No se comunica igual un acuerdo de equipo que un
+                    informe a dirección.
+                  </p>
+                </div>
+                <div class="dimension">
+                  <h4>
+                    <svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                    Estilo
+                  </h4>
+                  <p>
+                    La actitud con la que se comunica: asertiva, pasiva, agresiva o pasivo-agresiva.
+                    El estilo asertivo defiende el propio criterio sin pasar por encima del otro.
+                  </p>
+                </div>
+              </div>
+              <div class="topic-example">
+                <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg>
+                <span
+                  ><strong>Ejemplo:</strong> un mismo retraso puede comunicarse en una daily (forma
+                  oral, tipo horizontal) con un estilo asertivo: «Necesito dos días más porque falta
+                  la validación; propongo entregar el viernes».</span
+                >
+              </div>
+              <p class="mt-3">
+                <a class="link-arrow" href="../index.html#tipos"
+                  >Ver los cuatro estilos de comunicación
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg
+                ></a>
+              </p>
+            </div>
+            <figure class="topic-media" data-reveal data-reveal-delay="80">
+              <img
+                src="../assets/imagenes/requisitos-960.webp"
+                srcset="
+                  ../assets/imagenes/requisitos-480.webp 480w,
+                  ../assets/imagenes/requisitos-720.webp 720w,
+                  ../assets/imagenes/requisitos-960.webp 960w
+                "
+                sizes="(max-width: 991px) 92vw, 44vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Dos personas planificando por escrito frente a un portátil"
+              />
+              <figcaption>La forma escrita deja trazabilidad; la oral acelera acuerdos.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tipos-comunicacion">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">05 · Clasificación</span>
+            <h2 class="section-title">Tipos de comunicación: del cuerpo al código</h2>
+            <p class="section-lead">
+              Clasificar la comunicación ayuda a elegir el canal y a detectar qué información se
+              envía más allá de las palabras.
+            </p>
+          </div>
+          <div class="grid-4">
+            <article class="benefit-card h-100" data-reveal>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-square-quote"></use></svg
+              ></span>
+              <h3>Verbal</h3>
+              <p>Se apoya en palabras, orales o escritas. Requiere un código común y una intención clara.</p>
+            </article>
+            <article class="benefit-card h-100" data-reveal data-reveal-delay="60">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg
+              ></span>
+              <h3>No verbal</h3>
+              <p>Gestos, postura, mirada y expresión facial. Acompaña, matiza o contradice el mensaje verbal.</p>
+            </article>
+            <article class="benefit-card h-100" data-reveal data-reveal-delay="120">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+              ></span>
+              <h3>Paraverbal</h3>
+              <p>Tono, volumen, ritmo y pausas. Cambian el significado de una misma frase.</p>
+            </article>
+            <article class="benefit-card h-100" data-reveal data-reveal-delay="180">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-file-text"></use></svg
+              ></span>
+              <h3>Digital y escrita</h3>
+              <p>Correos, chats, documentación y tableros. Gana trazabilidad, pero pierde contexto inmediato.</p>
+            </article>
+          </div>
+
+          <div class="feature-band" data-reveal>
+            <div class="feature-band-image">
+              <img
+                src="../assets/imagenes/evidencias/taller-tipos-comunicacion-960.webp"
+                sizes="(max-width: 767px) 92vw, 45vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Taller de comunicación con un equipo organizando ideas en un tablero"
+                class="img-fluid"
+              />
+            </div>
+            <div class="feature-band-body">
+              <span class="section-kicker">Elegir el canal</span>
+              <h3>La forma también es parte del mensaje</h3>
+              <p>
+                Un conflicto complejo no se resuelve en un chat de tres líneas; una decisión urgente
+                no debería esperar un documento extenso. El canal adecuado reduce ruido y facilita
+                la respuesta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="funciones-lenguaje">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">06 · Intención</span>
+            <h2 class="section-title">Las seis funciones del lenguaje</h2>
+            <p class="section-lead">
+              Cada mensaje cumple una intención dominante. Reconocerla permite responder a lo que
+              la persona realmente necesita.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="function-card" data-reveal>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-file-text"></use></svg
+              ></span>
+              <h3>Referencial</h3>
+              <p>Informa sobre la realidad y los datos observables.</p>
+              <span class="function-example"><strong>Ejemplo</strong>«El servidor se cayó a las 3:00».</span>
+            </article>
+            <article class="function-card" data-reveal data-reveal-delay="60">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-heart"></use></svg
+              ></span>
+              <h3>Emotiva</h3>
+              <p>Expresa el estado o la valoración de quien habla.</p>
+              <span class="function-example"><strong>Ejemplo</strong>«Me preocupa el retraso».</span>
+            </article>
+            <article class="function-card" data-reveal data-reveal-delay="120">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg
+              ></span>
+              <h3>Apelativa</h3>
+              <p>Busca influir en el receptor o provocar una acción.</p>
+              <span class="function-example"><strong>Ejemplo</strong>«Revisa el pull request hoy».</span>
+            </article>
+            <article class="function-card" data-reveal>
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+              ></span>
+              <h3>Fática</h3>
+              <p>Abre, mantiene o cierra el contacto entre los participantes.</p>
+              <span class="function-example"><strong>Ejemplo</strong>«¿Me escuchas?».</span>
+            </article>
+            <article class="function-card" data-reveal data-reveal-delay="60">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg
+              ></span>
+              <h3>Metalingüística</h3>
+              <p>Habla sobre el propio lenguaje o sobre el código que se usa.</p>
+              <span class="function-example"
+                ><strong>Ejemplo</strong>«Cuando digo “deploy” me refiero a…».</span
+              >
+            </article>
+            <article class="function-card" data-reveal data-reveal-delay="120">
+              <span class="benefit-icon"
+                ><svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg
+              ></span>
+              <h3>Poética</h3>
+              <p>Cuida la forma, el ritmo y la expresividad del mensaje.</p>
+              <span class="function-example"><strong>Ejemplo</strong>«Menos ruido, más claridad».</span>
+            </article>
+          </div>
+
+          <div class="feature-band" data-reveal>
+            <div class="feature-band-image">
+              <img
+                src="../assets/imagenes/evidencias/presentacion-funciones-lenguaje-960.webp"
+                sizes="(max-width: 767px) 92vw, 45vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Micrófono en una presentación sobre las funciones del lenguaje"
+                class="img-fluid"
+              />
+            </div>
+            <div class="feature-band-body">
+              <span class="section-kicker">En una revisión</span>
+              <h3>Una frase, varias funciones</h3>
+              <p>
+                En una revisión de código, la función referencial describe el error; la emotiva
+                expresa el impacto; la apelativa propone la corrección. Separarlas ayuda a dar
+                feedback sin mezclar el defecto con la persona.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="no-verbal">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">07 · Cuerpo y presencia</span>
+            <h2 class="section-title">La acción no verbal también comunica</h2>
+            <p class="section-lead">
+              Antes de que termine una frase, el cuerpo ya envió un mensaje. La coherencia entre lo
+              que se dice y cómo se dice genera confianza.
+            </p>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-copy" data-reveal>
+              <p>
+                La comunicación no verbal incluye gestos, postura, contacto visual, expresión
+                facial, distancia y uso del espacio. En entornos de trabajo también cuenta la
+                presencia digital: cámara, puntualidad, silencios y la forma de ocupar la reunión.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg
+                  ><span><strong>Kinésica:</strong> gestos, postura y expresión facial.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-left-right"></use></svg
+                  ><span><strong>Proxémica:</strong> distancia y uso del espacio.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-message-circle-more"></use></svg
+                  ><span><strong>Paralenguaje:</strong> tono, volumen, ritmo y pausas.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-calendar-check-2"></use></svg
+                  ><span><strong>Cronémica:</strong> tiempo, puntualidad y ritmo de respuesta.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg
+                  ><span><strong>Presencia digital:</strong> cámara, chat, silencios y atención.</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="topic-media topic-media--wide" data-reveal data-reveal-delay="80">
+              <img
+                src="../assets/imagenes/evidencias/comunicacion-no-verbal-960.webp"
+                sizes="(max-width: 991px) 92vw, 44vw"
+                width="960"
+                height="540"
+                decoding="async"
+                loading="lazy"
+                alt="Grupo de personas con los brazos sobre los hombros mirando el horizonte"
+              />
+              <figcaption>La postura y la cercanía también construyen confianza.</figcaption>
+            </figure>
+          </div>
+
+          <div class="topic-callout" data-reveal>
+            <svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"></use></svg>
+            <div>
+              <h4>Cuando el cuerpo contradice las palabras</h4>
+              <p>
+                Decir «estoy de acuerdo» con los brazos cruzados y la mirada en el móvil envía dos
+                mensajes. La asertividad también es coherencia: cuidar el tono, el gesto y la
+                atención.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="modelos">
+        <div class="container-xxl">
+          <div class="section-heading" data-reveal>
+            <span class="section-kicker">08 · Modelos teóricos</span>
+            <h2 class="section-title">Modelo tradicional y modelo de Jakobson</h2>
+            <p class="section-lead">
+              Los modelos de la comunicación explican qué ocurre entre una idea y su comprensión.
+              Compararlos ayuda a ver qué aporta cada uno.
+            </p>
+          </div>
+
+          <div class="topic-block topic-block--reverse">
+            <figure class="topic-media" data-reveal>
+              <img
+                src="../assets/imagenes/cliente-960.webp"
+                srcset="
+                  ../assets/imagenes/cliente-480.webp 480w,
+                  ../assets/imagenes/cliente-720.webp 720w,
+                  ../assets/imagenes/cliente-960.webp 960w
+                "
+                sizes="(max-width: 991px) 92vw, 44vw"
+                width="960"
+                height="640"
+                decoding="async"
+                loading="lazy"
+                alt="Dos personas conversando y celebrando un acuerdo frente a un portátil"
+              />
+              <figcaption>La comunicación efectiva cierra el ciclo con una respuesta.</figcaption>
+            </figure>
+            <div class="topic-copy" data-reveal data-reveal-delay="80">
+              <p>
+                El modelo tradicional o lineal describe la comunicación como el envío de un mensaje
+                desde una fuente hasta un receptor. El modelo de Roman Jakobson amplía esa mirada:
+                incorpora el contexto, el contacto, el código y las seis funciones del lenguaje.
+              </p>
+              <ul class="topic-list">
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-left-right"></use></svg
+                  ><span><strong>Tradicional:</strong> enfatiza el canal, el ruido y la transmisión.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-network"></use></svg
+                  ><span><strong>Jakobson:</strong> enfatiza la intención, el contexto y la interpretación.</span>
+                </li>
+                <li>
+                  <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg
+                  ><span><strong>En la práctica:</strong> el primero ayuda a cuidar el medio; el segundo, a entender el sentido.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-wrap" data-reveal>
+            <table class="compare-table">
+              <caption>
+                Comparación de los dos modelos
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col">Modelo tradicional</th>
+                  <th scope="col">Modelo de Jakobson</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Enfoque</th>
+                  <td data-label="Modelo tradicional">Transmisión de información.</td>
+                  <td data-label="Modelo de Jakobson">Producción e interpretación de sentido.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dirección</th>
+                  <td data-label="Modelo tradicional">Lineal: de emisor a receptor.</td>
+                  <td data-label="Modelo de Jakobson">
+                    Circular: el destinatario responde y ajusta el mensaje.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Elementos</th>
+                  <td data-label="Modelo tradicional">
+                    Fuente, transmisor, canal, ruido, receptor y destino.
+                  </td>
+                  <td data-label="Modelo de Jakobson">
+                    Destinador, mensaje, destinatario, contexto, contacto y código.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Ruido</th>
+                  <td data-label="Modelo tradicional">Interferencia física o técnica.</td>
+                  <td data-label="Modelo de Jakobson">
+                    También ruido semántico, cultural y emocional.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Funciones</th>
+                  <td data-label="Modelo tradicional">No las desarrolla.</td>
+                  <td data-label="Modelo de Jakobson">
+                    Referencial, emotiva, apelativa, fática, metalingüística y poética.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Aporte</th>
+                  <td data-label="Modelo tradicional">
+                    Base para diseñar canales y reducir fallas.
+                  </td>
+                  <td data-label="Modelo de Jakobson">
+                    Base para analizar intención, contexto y retroalimentación.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Límite</th>
+                  <td data-label="Modelo tradicional">Poca retroalimentación.</td>
+                  <td data-label="Modelo de Jakobson">
+                    No siempre describe la comunicación masiva actual.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="topic-callout" data-reveal>
+            <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg>
+            <div>
+              <h4>Qué modelo usar en ADSO</h4>
+              <p>
+                Para documentar un incidente o diseñar un canal, el modelo tradicional recuerda
+                revisar el ruido y el medio. Para una reunión, una retrospectiva o un feedback,
+                Jakobson recuerda que el contexto y la intención pesan tanto como las palabras.
+              </p>
+            </div>
           </div>
         </div>
       </section>
